@@ -1,0 +1,282 @@
+/* Hesed Mémoire — matière argile douce.
+   Calque strictement visuel : aucune géométrie, disposition ou interaction modifiée.
+   Palette source conservée : tous les accents proviennent des 21 thèmes existants. */
+
+:root:root {
+  --clay-text: #F6F2EB;
+  --clay-muted: #BDB6AB;
+  --clay-neutral: linear-gradient(180deg, #4A4743, #383531);
+  --clay-shadow: inset 0 2px 2px rgba(255,255,255,.11), inset 0 -9px 14px rgba(0,0,0,.30), 0 10px 20px rgba(0,0,0,.38);
+  --clay-shadow-hover: inset 0 3px 4px rgba(255,255,255,.16), inset 0 -8px 12px rgba(0,0,0,.26), 0 12px 22px rgba(0,0,0,.36);
+  --clay-shadow-pressed: inset 0 3px 8px rgba(0,0,0,.34), inset 0 -1px 2px rgba(255,255,255,.07), 0 3px 7px rgba(0,0,0,.22);
+  --clay-glass: rgba(255,255,255,.07);
+  --clay-glass-border: rgba(255,255,255,.16);
+  --clay-glass-top: rgba(255,255,255,.34);
+  --on-accent: #FFFFFF;
+}
+
+/* Contraste du texte sur les accents pleins — valeurs définies thème par thème. */
+:root:root[data-color-theme="violet"] { --on-accent: #FFFFFF; }
+:root:root[data-color-theme="rouge"] { --on-accent: #17120F; }
+:root:root[data-color-theme="vert"] { --on-accent: #17120F; }
+:root:root[data-color-theme="bleu"] { --on-accent: #17120F; }
+:root:root[data-color-theme="orange"] { --on-accent: #17120F; }
+:root:root[data-color-theme="rose"] { --on-accent: #17120F; }
+:root:root[data-color-theme="lime"] { --on-accent: #17120F; }
+:root:root[data-color-theme="bordeaux"] { --on-accent: #FFFFFF; }
+:root:root[data-color-theme="azur"] { --on-accent: #17120F; }
+:root:root[data-color-theme="jaune"] { --on-accent: #17120F; }
+:root:root[data-color-theme="olive"] { --on-accent: #17120F; }
+:root:root[data-color-theme="chocolat"] { --on-accent: #FFFFFF; }
+:root:root[data-color-theme="sauge"] { --on-accent: #17120F; }
+:root:root[data-color-theme="magenta"] { --on-accent: #17120F; }
+:root:root[data-color-theme="petrole-cuivre"] { --on-accent: #000000; }
+:root:root[data-color-theme="prune-rouge"] { --on-accent: #FFFFFF; }
+:root:root[data-color-theme="rose-sable"] { --on-accent: #17120F; }
+:root:root[data-color-theme="sarcelle-creme"] { --on-accent: #17120F; }
+:root:root[data-color-theme="gris-pur"] { --on-accent: #17120F; }
+:root:root[data-color-theme="noir-pur"] { --on-accent: #FFFFFF; }
+:root:root[data-color-theme="blanc-pur"] { --on-accent: #17120F; }
+
+:root:root[data-theme="dark"] body,
+:root:root:not([data-theme="light"]) body {
+  color: var(--clay-text);
+  background: #211E1A;
+  transition: background .28s ease, color .22s ease;
+}
+
+:root:root[data-theme="light"] {
+  --clay-text: #332B22;
+  --clay-muted: #756A5C;
+  --clay-neutral: linear-gradient(180deg, #FFFFFF, #F1ECE4);
+  --clay-shadow: inset 0 2px 3px rgba(255,255,255,.92), inset 0 -7px 12px rgba(120,90,50,.12), 0 9px 18px rgba(60,40,10,.14);
+  --clay-shadow-hover: inset 0 3px 4px rgba(255,255,255,.98), inset 0 -5px 10px rgba(120,90,50,.10), 0 11px 20px rgba(60,40,10,.16);
+  --clay-shadow-pressed: inset 0 3px 7px rgba(120,90,50,.18), inset 0 -1px 2px rgba(255,255,255,.85), 0 3px 7px rgba(60,40,10,.10);
+  --clay-glass: rgba(255,255,255,.58);
+  --clay-glass-border: rgba(120,90,50,.16);
+  --clay-glass-top: rgba(255,255,255,.92);
+}
+
+:root:root[data-theme="light"] body {
+  color: var(--clay-text);
+  background: linear-gradient(180deg, #FFFFFF, #F1ECE4);
+  transition: background .28s ease, color .22s ease;
+}
+
+/* Surfaces principales : cartes, panneaux, formulaires, rangées et états vides. */
+:root:root :is(
+  .home-card, .home-action-card, .library-choice-card, .chooser-card, .library-shortcut,
+  .form-panel, .study-card, .progress-panel, .workspace-panel, .practice-card-header,
+  .practice-work-area, .memory-row, .memory-block-card, .groups-modal, .groups-detail-content,
+  .draft-card, .empty-state, .mode-link, .creation-choice, .library-section,
+  .chunk-chart-card, .chunk-progress-row, .workspace-chunk, .visibility-choice,
+  .library-summary > div, .review-summary > span, .chunk-kpis > div, .group-card,
+  .sharing-modal, .science-mode-picker, .groups-note, .groups-empty, .groups-error, .groups-loading,
+  .memory-access-card, .memory-access-panel, .memory-access-panel-main, .memory-access-panel-alt,
+  .qcm-main, .qcm-editor-form, .qcm-question-editor, .qcm-study-card, .qcm-result-card,
+  .qcm-study-progress, .qcm-rendered-preview, .qcm-option-edit,
+  .audio-panel, .audio-player-panel, .audio-record-card, .audio-sequence-card,
+  .audio-library-item, .audio-sequence-track, .audio-alternative-card,
+  .cloud-files-panel, .cloud-file-item, .cloud-file-empty,
+  .aurore-ia-source-card, .aurore-ia-tool-state, .aurore-ia-history-panel,
+  .aurore-ia-history-item, .aurora-graph-block, .aurora-geogebra-card,
+  .public-memory-reader, .public-memory-reader-block, .public-audio-preview-track,
+  .community-imported-item, .community-imported-shelf,
+  .memory-block-grid, .flashcard-session, .flashcard-stage,
+  .card-appearance-settings, .creation-choices, .progress-panel-head,
+  .free-segment-panel, .mode-navigation, .review-workspace-links,
+  .groups-search, .groups-form, .public-cards-hero, .public-cards-section,
+  .public-cards-panel, .public-card-notice
+) {
+  color: var(--clay-text);
+  background: var(--clay-neutral);
+  border: 0;
+  box-shadow: var(--clay-shadow);
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+
+/* Cartes de contenu : même argile, sans altérer les faces contenant une image. */
+:root:root:root body[data-page="public-cards"] .public-flashcard.pf-ready:not(.pf-has-image) {
+  color: var(--clay-text);
+  background: var(--clay-neutral);
+  border: 0;
+  box-shadow: var(--clay-shadow);
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+:root:root:root body[data-page="public-cards"] .public-flashcard.pf-ready:not(.pf-has-image) .pf-face { color: var(--clay-text); background: var(--clay-neutral); border: 0; box-shadow: var(--clay-shadow); transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease; }
+:root:root:root body[data-page="public-cards"] .public-flashcard.pf-ready:not(.pf-has-image) :is(.pf-q,.pf-a,.pf-eyebrow,.pf-hint,.pf-chip,.pf-domain) {
+  color: var(--clay-text);
+}
+:root:root:root body[data-page="public-cards"] .public-flashcard.pf-ready:not(.pf-has-image) .pf-hint {
+  color: var(--clay-muted);
+}
+
+/* Les blocs d'accueil et l'action dominante portent l'accent du thème. */
+:root:root :is(.mini-hero, .groups-hero, .groups-detail-hero, .create-banner) {
+  color: var(--on-accent);
+  background: radial-gradient(130% 100% at 12% 0%, color-mix(in srgb,var(--accent) 70%,white) 0%, var(--accent) 52%, color-mix(in srgb,var(--accent-deep) 92%,black) 100%);
+  border: 0;
+  box-shadow: inset 0 3px 4px rgba(255,255,255,.38), inset 0 -12px 20px color-mix(in srgb,var(--accent-deep) 55%,transparent), 0 14px 26px rgba(0,0,0,.42);
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+:root:root :is(.mini-hero, .groups-hero, .groups-detail-hero, .create-banner) :is(h1,h2,h3,p,strong,small,.eyebrow,.section-kicker,.create-copy) {
+  color: var(--on-accent);
+}
+
+/* Boutons d'action principale : une surface pleine, les commandes secondaires restent neutres. */
+:root:root :is(.primary-btn, .qcm-check-answer, .memory-access-provider-btn, .audio-voice-action-row button.is-primary, .groups-btn.primary) {
+  color: var(--on-accent);
+  background: radial-gradient(130% 100% at 12% 0%, color-mix(in srgb,var(--accent) 70%,white) 0%, var(--accent) 52%, color-mix(in srgb,var(--accent-deep) 92%,black) 100%);
+  border: 0;
+  box-shadow: inset 0 3px 4px rgba(255,255,255,.38), inset 0 -12px 20px color-mix(in srgb,var(--accent-deep) 55%,transparent), 0 10px 18px rgba(0,0,0,.28);
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
+}
+:root:root :is(.primary-btn, .qcm-check-answer, .memory-access-provider-btn, .audio-voice-action-row button.is-primary, .groups-btn.primary):hover:not(:disabled) {
+  box-shadow: inset 0 4px 5px rgba(255,255,255,.45), inset 0 -10px 16px color-mix(in srgb,var(--accent-deep) 50%,transparent), 0 12px 20px rgba(0,0,0,.30);
+}
+:root:root :is(.primary-btn, .qcm-check-answer, .memory-access-provider-btn, .audio-voice-action-row button.is-primary, .groups-btn.primary):active:not(:disabled) {
+  box-shadow: inset 0 4px 9px rgba(0,0,0,.30), inset 0 -1px 2px rgba(255,255,255,.10), 0 3px 6px rgba(0,0,0,.20);
+}
+
+/* Petits contrôles : verre dépoli ; état actif en accent plein. */
+:root:root :is(
+  .nav-link, .theme-btn, .back-link, .secondary-btn, .create-mode-tab,
+  .theme-mode-choices, .theme-mode-choices button, .mode-link,
+  .qcm-mode-btn, .qcm-question-tab, .qcm-answer-choice,
+  .public-resource-tabs button, .public-cards-toolbar button,
+  .grade-buttons button, .next-card-btn, .hms-collapse, .hms-actions button,
+  .audio-item-actions button, .audio-player-controls button,
+  .audio-voice-picker-trigger, .audio-voice-picker-option,
+  .voice-choice-card, .voice-choice-chip, .voice-speaker-choice,
+  .cloud-files-button, .cloud-file-actions button,
+  .app-menu-item, .memory-row-actions button, .form-actions button,
+  .qcm-editor-actions button, .qcm-result-actions button, .groups-tab, .groups-btn
+) {
+  color: var(--clay-text);
+  background: var(--clay-glass);
+  border: 1px solid var(--clay-glass-border);
+  border-top-color: var(--clay-glass-top);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.10);
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
+}
+:root:root :is(
+  .nav-link.active, .nav-link[aria-current="page"], .theme-mode-choices button[aria-pressed="true"],
+  .create-mode-tab.is-active, .mode-link.is-active, .qcm-mode-btn.is-active,
+  .qcm-question-tab.is-active, .qcm-answer-choice.is-selected,
+  .public-resource-tabs button[aria-selected="true"], .public-resource-tabs button.is-active,
+  .voice-choice-card[aria-pressed="true"], .voice-choice-chip[aria-pressed="true"],
+  .voice-speaker-choice[aria-pressed="true"], .audio-voice-picker-option[aria-pressed="true"],
+  .hms-link.is-active, .groups-tab.is-active, .groups-tab[aria-selected="true"], .groups-btn.primary
+) {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: color-mix(in srgb,var(--accent-deep) 58%,transparent);
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.20), inset 0 -5px 9px color-mix(in srgb,var(--accent-deep) 30%,transparent);
+}
+:root:root :is(
+  .nav-link:hover, .theme-btn:hover, .back-link:hover, .secondary-btn:hover,
+  .create-mode-tab:hover, .qcm-mode-btn:hover, .qcm-question-tab:hover,
+  .qcm-answer-choice:hover:not(:disabled), .public-resource-tabs button:hover,
+  .grade-buttons button:hover, .next-card-btn:hover, .hms-collapse:hover,
+  .hms-actions button:hover, .audio-item-actions button:hover,
+  .audio-player-controls button:hover, .audio-voice-picker-option:hover,
+  .voice-choice-card:hover, .voice-choice-chip:hover, .voice-speaker-choice:hover,
+  .cloud-files-button:hover, .cloud-file-actions button:hover,
+  .app-menu-item:hover, .memory-row-actions button:hover, .form-actions button:hover,
+  .qcm-editor-actions button:hover, .qcm-result-actions button:hover, .groups-tab:hover, .groups-btn:hover
+) {
+  background: color-mix(in srgb,var(--clay-glass) 65%,var(--accent) 35%);
+  border-color: color-mix(in srgb,var(--accent) 42%,var(--clay-glass-border));
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.18), inset 0 -4px 7px rgba(0,0,0,.12);
+}
+:root:root :is(
+  .nav-link, .theme-btn, .back-link, .secondary-btn, .create-mode-tab,
+  .theme-mode-choices button, .mode-link, .qcm-mode-btn, .qcm-question-tab,
+  .qcm-answer-choice, .public-resource-tabs button, .grade-buttons button,
+  .next-card-btn, .hms-link, .hms-actions button, .audio-item-actions button,
+  .audio-player-controls button, .audio-voice-picker-option, .voice-choice-card,
+  .voice-choice-chip, .voice-speaker-choice, .cloud-files-button,
+  .cloud-file-actions button, .app-menu-item, .memory-row-actions button,
+  .form-actions button, .qcm-editor-actions button, .qcm-result-actions button, .groups-tab, .groups-btn
+):active:not(:disabled) {
+  box-shadow: var(--clay-shadow-pressed);
+}
+
+/* Champs et zones de saisie : matière mate, focus accent sans lueur excessive. */
+:root:root :is(
+  .text-field, .text-area, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea, select, .search-field, .groups-form input, .groups-form textarea, .groups-form select,
+  .qcm-field textarea, .audio-page select, .audio-page input[type="text"], .audio-page input[type="search"]
+) {
+  color: var(--clay-text);
+  background: var(--clay-glass);
+  border-color: var(--clay-glass-border);
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.12), inset 0 -1px 1px rgba(255,255,255,.08);
+  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease, color .18s ease;
+}
+:root:root :is(
+  .text-field, .text-area, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea, select, .search-field, .qcm-field textarea
+):focus {
+  background: color-mix(in srgb,var(--clay-glass) 76%,var(--accent) 24%);
+  border-color: var(--accent);
+  box-shadow: inset 0 2px 3px rgba(0,0,0,.12), 0 0 0 2px color-mix(in srgb,var(--accent) 24%,transparent);
+}
+:root:root :is(input,textarea,select)::placeholder { color: var(--clay-muted); }
+
+/* Barre latérale : argile neutre, actif accent, ombre maîtrisée. */
+:root:root .hms-sidebar {
+  color: var(--clay-text);
+  background: var(--clay-neutral);
+  border: 0;
+  box-shadow: inset 0 2px 2px rgba(255,255,255,.10), inset 0 -8px 12px rgba(0,0,0,.24), 0 7px 15px rgba(0,0,0,.20);
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+:root:root .hms-link { color: var(--clay-text); }
+:root:root .hms-link:hover { background: var(--clay-glass); box-shadow: inset 0 2px 3px rgba(255,255,255,.14); }
+:root:root .hms-link.is-active {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: transparent;
+  box-shadow: inset 0 2px 3px rgba(255,255,255,.18), inset 0 -5px 9px color-mix(in srgb,var(--accent-deep) 32%,transparent);
+}
+:root:root .hms-link.is-active .hms-icon { color: var(--on-accent); }
+:root:root .hms-icon { color: var(--accent-light); }
+
+/* Le bandeau supérieur reste discret, sans modifier sa géométrie. */
+:root:root .topbar .topbar-inner {
+  color: var(--clay-text);
+  background: var(--clay-neutral);
+  border-color: transparent;
+  box-shadow: var(--clay-shadow);
+}
+:root:root .topbar .top-actions .nav-link.active { color: var(--on-accent); background: var(--accent); border-color: transparent; box-shadow: inset 0 2px 3px rgba(255,255,255,.18), inset 0 -5px 9px color-mix(in srgb,var(--accent-deep) 32%,transparent); }
+
+/* La lisibilité des textes secondaires suit le mode, sans recolorer les accents d'icônes. */
+:root:root :is(
+  .home-card small, .home-action-card small, .memory-row-main p, .memory-row-main small,
+  .empty-state p, .form-help, .memory-access-tagline, .memory-access-provider-copy small,
+  .audio-page .form-help, .audio-item-main small, .cloud-file-sub, .cloud-files-meta,
+  .aurore-ia-history-item-copy small, .public-memory-reader-block p,
+  .qcm-editor-toolbar small, .qcm-field label, .qcm-feedback p
+) { color: var(--clay-muted); }
+
+/* Les icônes conservent l'accent du thème, sans couleur fixe. */
+:root:root :is(
+  .card-symbol, .memory-row-mark, .empty-icon, .hms-icon, .section-kicker,
+  .eyebrow-mark, .audio-alternative-icon, .cloud-files-hero .eyebrow
+) { color: var(--accent); }
+
+/* Contraste spécifique des thèmes neutres. */
+:root:root[data-color-theme="noir-pur"][data-theme="dark"] :is(.hms-link.is-active,.nav-link.active,.mode-link.is-active) { color: #FFFFFF; background: #262626; }
+:root:root[data-color-theme="blanc-pur"][data-theme="light"] :is(.hms-link.is-active,.nav-link.active,.mode-link.is-active) { color: #17120F; background: #FFFFFF; border-color: rgba(0,0,0,.18); }
+
+/* Respect des préférences de mouvement. */
+@media (prefers-reduced-motion: reduce) {
+  :root:root :is(
+    .home-card, .home-action-card, .library-choice-card, .form-panel, .study-card,
+    .memory-row, .memory-block-card, .groups-modal, .draft-card, .empty-state,
+    .mode-link, .primary-btn, .secondary-btn, .theme-btn, .back-link,
+    .nav-link, .qcm-answer-choice, .audio-player-controls button, .hms-sidebar
+  ) { transition: none; }
+}
