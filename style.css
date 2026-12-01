@@ -980,3 +980,8 @@ body[data-page="public-cards"] .public-resource-tabs button[aria-pressed="true"]
   body[data-page="public-cards"] .public-resource-tabs{gap:10px;margin:12px 0 16px;padding:9px 2px 12px;}
   body[data-page="public-cards"] .public-resource-tabs button{min-height:40px;padding:9px 14px;}
 }
+
+
+/* Accueil Mémoire : bloc SE SOUVENIR plus haut, avec dimensions pilotées par le contrôle partagé Hesed. */
+body[data-page="home"] #hesedMemoryHero.mini-hero { min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
+body[data-page="home"] .hesed-memory-hero-shell { min-width: 0; }
