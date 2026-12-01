@@ -147,7 +147,9 @@
   function contentMinHeight() {
     var inner = hero.querySelector(".hero-inner"), computed = window.getComputedStyle(hero);
     var padding = (parseFloat(computed.paddingTop) || 0) + (parseFloat(computed.paddingBottom) || 0);
-    return Math.max(300, (inner ? inner.scrollHeight : 220) + padding + 12);
+    // Sur Mémoire, les dimensions mémorisées doivent respecter le nouveau socle de +7 cm.
+    var memoryBaseHeight = 300 + (7 * 96 / 2.54);
+    return Math.max(isMemory ? memoryBaseHeight : 300, (inner ? inner.scrollHeight : 220) + padding + 12);
   }
 
   window.hesedSetHeroVisible = function (visible) {

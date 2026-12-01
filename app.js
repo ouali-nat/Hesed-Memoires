@@ -45,7 +45,7 @@
   ];
   var retiredThemes = {"indigo":"violet","emeraude":"vert","corail":"rouge","terre-orange":"orange","nuit-peche":"petrole-cuivre"};
   var themeNames = {"violet":"Violet","rouge":"Rouge","vert":"Vert","bleu":"Bleu","orange":"Orange","rose":"Rose","lime":"Citron vert","bordeaux":"Bordeaux","azur":"Azur","jaune":"Jaune","olive":"Olive","chocolat":"Chocolat","sauge":"Sauge","magenta":"Magenta","petrole-cuivre":"Pétrole","prune-rouge":"Prune","rose-sable":"Rose poudré","sarcelle-creme":"Sarcelle","gris-pur":"Gris pur","noir-pur":"Noir pur","blanc-pur":"Blanc pur"};
-  var themeColors = {"violet":"#6D28D9","rouge":"#B91C1C","vert":"#15803D","bleu":"#1D4ED8","orange":"#C85C0D","rose":"#BE185D","lime":"#65A30D","bordeaux":"#8B1E3F","azur":"#0369A1","jaune":"#A87B05","olive":"#4A5520","chocolat":"#5C300F","sauge":"#4A7A5C","magenta":"#A21CAF","petrole-cuivre":"#104C64","prune-rouge":"#341A2C","rose-sable":"#EFC1B5","sarcelle-creme":"#0D6B70","gris-pur":"#808080","noir-pur":"#000000","blanc-pur":"#FFFFFF"};
+  var themeColors = {"violet":"#8B35FF","rouge":"#FF263F","vert":"#16C96A","bleu":"#1677FF","orange":"#FF7417","rose":"#F21B87","lime":"#9BEA12","bordeaux":"#C51D50","azur":"#00A8F0","jaune":"#F5C400","olive":"#879D20","chocolat":"#A85A20","sauge":"#58A979","magenta":"#E21BFF","petrole-cuivre":"#087F9F","prune-rouge":"#762B62","rose-sable":"#E88E8B","sarcelle-creme":"#08A6A4","gris-pur":"#929292","noir-pur":"#000000","blanc-pur":"#FFFFFF"};
   var root = document.documentElement;
   var themeToggle = document.getElementById("themeToggle");
   var colorToggle = document.getElementById("colorThemeToggle");
