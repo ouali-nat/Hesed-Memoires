@@ -39,10 +39,13 @@
   }
 
   var themes = [
-    "violet", "rouge", "vert", "bleu", "orange", "rose", "indigo", "emeraude", "lime",
-    "corail", "bordeaux", "azur", "petrole-cuivre", "nuit-peche", "prune-rouge",
-    "terre-orange", "rose-sable", "sarcelle-creme"
+    "violet", "rouge", "vert", "bleu", "orange", "rose", "lime", "bordeaux", "azur",
+    "jaune", "olive", "chocolat", "sauge", "magenta", "petrole-cuivre", "prune-rouge",
+    "rose-sable", "sarcelle-creme", "gris-pur", "noir-pur", "blanc-pur"
   ];
+  var retiredThemes = {"indigo":"violet","emeraude":"vert","corail":"rouge","terre-orange":"orange","nuit-peche":"petrole-cuivre"};
+  var themeNames = {"violet":"Violet","rouge":"Rouge","vert":"Vert","bleu":"Bleu","orange":"Orange","rose":"Rose","lime":"Citron vert","bordeaux":"Bordeaux","azur":"Azur","jaune":"Jaune","olive":"Olive","chocolat":"Chocolat","sauge":"Sauge","magenta":"Magenta","petrole-cuivre":"Pétrole","prune-rouge":"Prune","rose-sable":"Rose poudré","sarcelle-creme":"Sarcelle","gris-pur":"Gris pur","noir-pur":"Noir pur","blanc-pur":"Blanc pur"};
+  var themeColors = {"violet":"#6D28D9","rouge":"#B91C1C","vert":"#15803D","bleu":"#1D4ED8","orange":"#C85C0D","rose":"#BE185D","lime":"#65A30D","bordeaux":"#8B1E3F","azur":"#0369A1","jaune":"#A87B05","olive":"#4A5520","chocolat":"#5C300F","sauge":"#4A7A5C","magenta":"#A21CAF","petrole-cuivre":"#104C64","prune-rouge":"#341A2C","rose-sable":"#EFC1B5","sarcelle-creme":"#0D6B70","gris-pur":"#808080","noir-pur":"#000000","blanc-pur":"#FFFFFF"};
   var root = document.documentElement;
   var themeToggle = document.getElementById("themeToggle");
   var colorToggle = document.getElementById("colorThemeToggle");
@@ -236,19 +239,42 @@
   }
 
   function setColor(name, persist) {
-    var value = themes.indexOf(name) !== -1 ? name : "rose";
+    var requested = retiredThemes[name] || name;
+    var value = themes.indexOf(requested) !== -1 ? requested : "rose";
     root.dataset.colorTheme = value;
     document.querySelectorAll("[data-color-choice]").forEach(function (button) {
       button.setAttribute("aria-pressed", button.dataset.colorChoice === value ? "true" : "false");
     });
+    var current = document.getElementById("colorThemeCurrent");
+    if (current) current.textContent = themeNames[value] || "Rose";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", themeColors[value] || themeColors.rose);
     if (persist) {
       try { localStorage.setItem("aurore-memory-color-theme", value); } catch (e) {}
     }
   }
 
+  function syncColorPalette() {
+    if (!colorPanel) return;
+    colorPanel.innerHTML = '<div class="color-theme-head"><strong>Couleur du site</strong><small>Active : <span id="colorThemeCurrent">Rose</span></small></div><div class="color-theme-grid" role="group" aria-label="Palette de couleurs"></div>';
+    var grid = colorPanel.querySelector(".color-theme-grid");
+    themes.forEach(function (name) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "color-theme-choice";
+      button.dataset.colorChoice = name;
+      button.title = themeNames[name];
+      button.setAttribute("aria-label", themeNames[name]);
+      button.setAttribute("aria-pressed", "false");
+      button.style.setProperty("--swatch-color", themeColors[name]);
+      grid.appendChild(button);
+    });
+  }
+
 
   document.querySelectorAll(".top-actions a[href=\"mes-memoires.html\"]").forEach(function (link) { link.href = "choisir.html"; link.textContent = "Bibliothèque"; });
 
+  syncColorPalette();
   try {
     setTheme(localStorage.getItem("aurore-memory-theme") || "system", false);
     setColor(localStorage.getItem("aurore-memory-color-theme") || "rose", false);

@@ -2,7 +2,7 @@
    Aurore Mémoire — système de design
    Modèle : Aurore Archives (palette sombre profonde, surfaces en dossiers
    organiques, couverture + fiche séparées, lueur d'accent, header vitré).
-   Les 18 thèmes de couleur sont conservés (variable --accent).
+   Les 21 thèmes de couleur partagés avec Hesed Archives utilisent la variable --accent.
    ========================================================================== */
 :root {
   color-scheme: dark;
@@ -26,24 +26,27 @@
   --folder: var(--folder-lg);
   --ease: cubic-bezier(.22, .7, .2, 1);
 }
-html[data-color-theme="violet"]{--accent:#8B5CF6;--accent-light:#C084FC;--accent-deep:#6D28D9}
-html[data-color-theme="rouge"]{--accent:#E05260;--accent-light:#FF8A96;--accent-deep:#C93648}
-html[data-color-theme="vert"]{--accent:#2FA66A;--accent-light:#75D89C;--accent-deep:#198754}
-html[data-color-theme="bleu"]{--accent:#3B82F6;--accent-light:#7DB3FF;--accent-deep:#1D4ED8}
-html[data-color-theme="orange"]{--accent:#E8791A;--accent-light:#FFB36B;--accent-deep:#C85C0D}
-html[data-color-theme="rose"]{--accent:#DB2777;--accent-light:#F9A8D4;--accent-deep:#BE185D}
-html[data-color-theme="indigo"]{--accent:#6366F1;--accent-light:#A5B4FC;--accent-deep:#4338CA}
-html[data-color-theme="emeraude"]{--accent:#10B981;--accent-light:#6EE7B7;--accent-deep:#047857}
-html[data-color-theme="lime"]{--accent:#84CC16;--accent-light:#BEF264;--accent-deep:#4D7C0F}
-html[data-color-theme="corail"]{--accent:#F06A57;--accent-light:#FFB4A8;--accent-deep:#C2412D}
-html[data-color-theme="bordeaux"]{--accent:#C12B55;--accent-light:#FB7185;--accent-deep:#881337}
-html[data-color-theme="azur"]{--accent:#0EA5E9;--accent-light:#7DD3FC;--accent-deep:#0369A1}
-html[data-color-theme="petrole-cuivre"]{--accent:#3E8399;--accent-light:#D59D80;--accent-deep:#104C64}
-html[data-color-theme="nuit-peche"]{--accent:#8799CC;--accent-light:#FFA586;--accent-deep:#343E62}
-html[data-color-theme="prune-rouge"]{--accent:#B51A52;--accent-light:#D78BAD;--accent-deep:#5B203F}
-html[data-color-theme="terre-orange"]{--accent:#E57A2D;--accent-light:#F5C078;--accent-deep:#8C4221}
-html[data-color-theme="rose-sable"]{--accent:#D98E89;--accent-light:#EFC1B5;--accent-deep:#8B5451}
-html[data-color-theme="sarcelle-creme"]{--accent:#0D9A9A;--accent-light:#8DD5C7;--accent-deep:#0D5058}
+html[data-color-theme="violet"]{--accent:#8B5CF6;--accent-light:#C084FC;--accent-deep:#6D28D9;--theme-primary:#8B5CF6;--theme-secondary:#C084FC;--theme-strong:#6D28D9;}
+html[data-color-theme="rouge"]{--accent:#E05260;--accent-light:#FF8A96;--accent-deep:#C93648;--theme-primary:#E05260;--theme-secondary:#FF8A96;--theme-strong:#C93648;}
+html[data-color-theme="vert"]{--accent:#2FA66A;--accent-light:#75D89C;--accent-deep:#198754;--theme-primary:#2FA66A;--theme-secondary:#75D89C;--theme-strong:#198754;}
+html[data-color-theme="bleu"]{--accent:#3B82F6;--accent-light:#7DB3FF;--accent-deep:#1D4ED8;--theme-primary:#3B82F6;--theme-secondary:#7DB3FF;--theme-strong:#1D4ED8;}
+html[data-color-theme="orange"]{--accent:#E8791A;--accent-light:#FFB36B;--accent-deep:#C85C0D;--theme-primary:#E8791A;--theme-secondary:#FFB36B;--theme-strong:#C85C0D;}
+html[data-color-theme="rose"]{--accent:#DB2777;--accent-light:#F9A8D4;--accent-deep:#BE185D;--theme-primary:#DB2777;--theme-secondary:#F9A8D4;--theme-strong:#BE185D;}
+html[data-color-theme="lime"]{--accent:#84CC16;--accent-light:#BEF264;--accent-deep:#4D7C0F;--theme-primary:#84CC16;--theme-secondary:#BEF264;--theme-strong:#4D7C0F;}
+html[data-color-theme="bordeaux"]{--accent:#9F1239;--accent-light:#FB7185;--accent-deep:#881337;--theme-primary:#9F1239;--theme-secondary:#FB7185;--theme-strong:#881337;}
+html[data-color-theme="azur"]{--accent:#0EA5E9;--accent-light:#7DD3FC;--accent-deep:#0369A1;--theme-primary:#0EA5E9;--theme-secondary:#7DD3FC;--theme-strong:#0369A1;}
+html[data-color-theme="jaune"]{--accent:#D9A406;--accent-light:#FCD34D;--accent-deep:#8A6100;--theme-primary:#D9A406;--theme-secondary:#FCD34D;--theme-strong:#8A6100;}
+html[data-color-theme="olive"]{--accent:#6B7A2A;--accent-light:#A7B85F;--accent-deep:#4A5520;--theme-primary:#6B7A2A;--theme-secondary:#A7B85F;--theme-strong:#4A5520;}
+html[data-color-theme="chocolat"]{--accent:#8A4A1C;--accent-light:#D49A6A;--accent-deep:#5C300F;--theme-primary:#8A4A1C;--theme-secondary:#D49A6A;--theme-strong:#5C300F;}
+html[data-color-theme="sauge"]{--accent:#6E9A7E;--accent-light:#B5D3BF;--accent-deep:#4A7A5C;--theme-primary:#6E9A7E;--theme-secondary:#B5D3BF;--theme-strong:#4A7A5C;}
+html[data-color-theme="magenta"]{--accent:#D946EF;--accent-light:#F0ABFC;--accent-deep:#A21CAF;--theme-primary:#D946EF;--theme-secondary:#F0ABFC;--theme-strong:#A21CAF;}
+html[data-color-theme="petrole-cuivre"]{--accent:#104C64;--accent-light:#D59D80;--accent-deep:#0D1D25;--theme-primary:#104C64;--theme-secondary:#D59D80;--theme-strong:#0D1D25;}
+html[data-color-theme="prune-rouge"]{--accent:#341A2C;--accent-light:#B51A2B;--accent-deep:#161E2F;--theme-primary:#341A2C;--theme-secondary:#B51A2B;--theme-strong:#161E2F;}
+html[data-color-theme="rose-sable"]{--accent:#EFC1B5;--accent-light:#FDF3E7;--accent-deep:#3B2621;--theme-primary:#EFC1B5;--theme-secondary:#FDF3E7;--theme-strong:#3B2621;}
+html[data-color-theme="sarcelle-creme"]{--accent:#0D6B70;--accent-light:#FDF3E7;--accent-deep:#0D1D25;--theme-primary:#0D6B70;--theme-secondary:#FDF3E7;--theme-strong:#0D1D25;}
+html[data-color-theme="gris-pur"]{--accent:#808080;--accent-light:#D1D5DB;--accent-deep:#4B5563;--theme-primary:#808080;--theme-secondary:#D1D5DB;--theme-strong:#4B5563;}
+html[data-color-theme="noir-pur"]{--accent:#000000;--accent-light:#262626;--accent-deep:#000000;--theme-primary:#000000;--theme-secondary:#262626;--theme-strong:#000000;}
+html[data-color-theme="blanc-pur"]{--accent:#FFFFFF;--accent-light:#F2F2F2;--accent-deep:#D9D9D9;--theme-primary:#FFFFFF;--theme-secondary:#F2F2F2;--theme-strong:#D9D9D9;}
 
 html[data-theme="light"] {
   color-scheme: light;
@@ -985,3 +988,15 @@ body[data-page="public-cards"] .public-resource-tabs button[aria-pressed="true"]
 /* Accueil Mémoire : bloc SE SOUVENIR plus haut, avec dimensions pilotées par le contrôle partagé Hesed. */
 body[data-page="home"] #hesedMemoryHero.mini-hero { min-height: 300px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; }
 body[data-page="home"] .hesed-memory-hero-shell { min-width: 0; }
+
+
+/* Palette Hesed harmonisée avec Archives : 21 couleurs et pastilles dodécagonales. */
+:root{--hesed-dodecagon:polygon(50% 0%,75% 6.7%,93.3% 25%,100% 50%,93.3% 75%,75% 93.3%,50% 100%,25% 93.3%,6.7% 75%,0 50%,6.7% 25%,25% 6.7%);}
+.color-theme-grid{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:5px!important;max-height:250px!important;overflow-y:auto!important;padding:8px 2px 3px!important;}
+.color-theme-choice{appearance:none!important;width:31px!important;height:31px!important;min-width:31px!important;min-height:31px!important;justify-self:center!important;padding:0!important;border:0!important;border-radius:0!important;clip-path:var(--hesed-dodecagon)!important;background:var(--swatch-color)!important;position:relative!important;box-shadow:none!important;cursor:pointer!important;transition:transform .14s ease,filter .14s ease!important;}
+.color-theme-choice:hover{transform:scale(1.09)!important;filter:brightness(1.12)!important;}
+.color-theme-choice[aria-pressed="true"]{outline:2px solid var(--accent-light)!important;outline-offset:2px!important;filter:brightness(1.12)!important;}
+.color-theme-choice[aria-pressed="true"]:after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.8);}
+.color-theme-choice[data-color-choice="blanc-pur"]{box-shadow:inset 0 0 0 1px #8A8A8A!important;}
+.color-theme-head small span{color:var(--accent-light);font-weight:800;}
+@media(max-width:430px){.color-theme-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}.color-theme-choice{width:29px!important;height:29px!important;min-width:29px!important;min-height:29px!important;}}
