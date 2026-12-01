@@ -1,0 +1,85 @@
+/* Hesed Mémoire — barre latérale (version sobre, icônes SVG) + palette de couleurs vive. */
+
+/* ---------- Conteneur ---------- */
+.hms-sidebar{position:fixed;z-index:80;top:0;left:0;bottom:0;width:248px;display:flex;flex-direction:column;color:var(--text);background:var(--surface);border-right:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));box-shadow:6px 0 28px color-mix(in srgb,var(--accent) 16%,transparent);transition:width .22s ease,transform .24s ease;overflow:hidden}
+.hms-sidebar::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--accent-deep),var(--accent),var(--accent-light))}
+
+/* ---------- En-tête ---------- */
+.hms-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:20px 14px 14px}
+.hms-brand{display:flex;align-items:center;gap:11px;min-width:0;color:var(--text);text-decoration:none}
+.hms-mark{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(140deg,var(--accent-deep),var(--accent));color:#fff;font-size:1.05rem;font-weight:800;box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 45%,transparent)}
+.hms-brand>span:last-child{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.hms-brand strong{font-size:1rem;font-weight:700;letter-spacing:.01em}
+.hms-brand small{margin-top:2px;color:var(--muted);font-size:.72rem}
+.hms-collapse{flex:0 0 28px;width:28px;height:28px;display:grid;place-items:center;padding:0;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--text);cursor:pointer;transition:background .16s,border-color .16s}
+.hms-collapse:hover{background:color-mix(in srgb,var(--accent) 24%,transparent);border-color:var(--accent)}
+.hms-collapse svg{width:16px;height:16px}
+.hms-divider{height:1px;flex:0 0 auto;margin:0 14px;background:color-mix(in srgb,var(--accent) 30%,var(--border))}
+
+/* ---------- Navigation ---------- */
+.hms-scroll{flex:1;min-height:0;overflow:auto;padding:14px 10px 8px;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 50%,transparent) transparent}
+.hms-section{margin:0 0 16px}
+.hms-section h2,.hms-appearance h2{margin:0 8px 6px;color:color-mix(in srgb,var(--accent-light) 60%,var(--muted));font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.hms-links{display:flex;flex-direction:column;gap:2px}
+.hms-link{position:relative;display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px;border-radius:8px;color:var(--text);text-decoration:none;font-size:.86rem;font-weight:500;opacity:.9;transition:background .16s,opacity .16s}
+.hms-link:hover{opacity:1;background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.hms-link:focus-visible,.hms-actions button:focus-visible,.hms-collapse:focus-visible{outline:2px solid var(--accent-light);outline-offset:2px}
+.hms-link.is-active{opacity:1;font-weight:650;background:color-mix(in srgb,var(--accent) 27%,transparent)}
+.hms-link.is-active::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:3px;border-radius:2px;background:var(--accent-light)}
+.hms-icon{flex:0 0 20px;width:20px;height:20px;display:inline-flex;align-items:center;justify-content:center;color:var(--accent-light)}
+.hms-icon svg,.hms-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hms-label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- Apparence ---------- */
+.hms-appearance{padding:12px 14px 16px;border-top:1px solid color-mix(in srgb,var(--accent) 30%,var(--border))}
+.hms-appearance h2{margin-inline:0}
+.hms-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hms-actions button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 8px;border:1px solid color-mix(in srgb,var(--accent) 38%,var(--border));border-radius:8px;background:color-mix(in srgb,var(--accent) 11%,transparent);color:var(--text);font-size:.78rem;font-weight:550;cursor:pointer;transition:background .16s,border-color .16s}
+.hms-actions button:hover{background:color-mix(in srgb,var(--accent) 24%,transparent);border-color:var(--accent)}
+.hms-actions svg{width:16px;height:16px;color:var(--accent-light)}
+
+/* ---------- Ordinateur ---------- */
+@media(min-width:901px){
+html.hesed-memory-has-sidebar body{padding-left:248px;transition:padding-left .22s ease}
+html.hesed-memory-has-sidebar.hms-collapsed body{padding-left:72px}
+html.hms-collapsed .hms-sidebar{width:72px}
+html.hms-collapsed .hms-brand>span:last-child,html.hms-collapsed .hms-label,html.hms-collapsed .hms-section h2,html.hms-collapsed .hms-appearance h2,html.hms-collapsed .hms-btn-label{display:none!important}
+html.hms-collapsed .hms-head{flex-direction:column;padding-inline:0}
+html.hms-collapsed .hms-collapse{transform:rotate(180deg)}
+html.hms-collapsed .hms-scroll{padding-inline:12px}
+html.hms-collapsed .hms-link{justify-content:center;padding-inline:0}
+html.hms-collapsed .hms-link.is-active::before{left:-12px}
+html.hms-collapsed .hms-appearance{padding-inline:12px}
+html.hms-collapsed .hms-actions{grid-template-columns:1fr}
+.hms-mobile-toggle,.hms-scrim{display:none!important}
+}
+
+/* ---------- Mobile ---------- */
+@media(max-width:900px){
+.hms-sidebar{width:min(290px,86vw);z-index:2147483001;transform:translateX(-100%)}
+.hms-sidebar.is-open{transform:none}
+.hms-scrim{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .22s}
+.hms-scrim.is-on{opacity:1;pointer-events:auto}
+.hms-mobile-toggle{position:fixed;left:0;top:43%;z-index:2147482999;width:30px;height:58px;display:grid;place-items:center;padding:0;border:0;border-radius:0 12px 12px 0;background:var(--accent);color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--accent) 40%,transparent);cursor:pointer}
+.hms-mobile-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hms-sidebar.is-open~.hms-mobile-toggle{display:none}
+}
+@media(prefers-reduced-motion:reduce){.hms-sidebar,.hms-link,.hms-scrim,.hms-collapse,.hms-actions button{transition:none!important}}
+@media print{.hms-sidebar,.hms-mobile-toggle,.hms-scrim{display:none!important}html.hesed-memory-has-sidebar body{padding-left:0!important}}
+
+/* ==========================================================================
+   Palette vive — couleurs plus saturées pour les thèmes colorés.
+   Les thèmes volontairement sobres (olive, chocolat, sauge, pétrole-cuivre,
+   prune-rouge, rose-sable, sarcelle-crème, gris, noir, blanc) restent inchangés.
+   ========================================================================== */
+html:root:not([data-color-theme]),html[data-color-theme="violet"]:root{--accent:#8A4DFF;--accent-light:#C58BFF;--accent-deep:#6A1FE0;--theme-primary:#8A4DFF;--theme-secondary:#C58BFF;--theme-strong:#6A1FE0}
+html[data-color-theme="rouge"]:root{--accent:#FF3B4E;--accent-light:#FF7A88;--accent-deep:#D91C32;--theme-primary:#FF3B4E;--theme-secondary:#FF7A88;--theme-strong:#D91C32}
+html[data-color-theme="vert"]:root{--accent:#12C26B;--accent-light:#55F0A0;--accent-deep:#0A9150;--theme-primary:#12C26B;--theme-secondary:#55F0A0;--theme-strong:#0A9150}
+html[data-color-theme="bleu"]:root{--accent:#2F7BFF;--accent-light:#74B0FF;--accent-deep:#1448E0;--theme-primary:#2F7BFF;--theme-secondary:#74B0FF;--theme-strong:#1448E0}
+html[data-color-theme="orange"]:root{--accent:#FF7A00;--accent-light:#FFAE4D;--accent-deep:#E05A00;--theme-primary:#FF7A00;--theme-secondary:#FFAE4D;--theme-strong:#E05A00}
+html[data-color-theme="rose"]:root{--accent:#F0197D;--accent-light:#FF7AB8;--accent-deep:#C70F66;--theme-primary:#F0197D;--theme-secondary:#FF7AB8;--theme-strong:#C70F66}
+html[data-color-theme="lime"]:root{--accent:#8EE000;--accent-light:#C6FF4D;--accent-deep:#4F9A00;--theme-primary:#8EE000;--theme-secondary:#C6FF4D;--theme-strong:#4F9A00}
+html[data-color-theme="bordeaux"]:root{--accent:#C4143F;--accent-light:#FF5C80;--accent-deep:#8F0C2D;--theme-primary:#C4143F;--theme-secondary:#FF5C80;--theme-strong:#8F0C2D}
+html[data-color-theme="azur"]:root{--accent:#00A8F0;--accent-light:#5CCBFF;--accent-deep:#0072B5;--theme-primary:#00A8F0;--theme-secondary:#5CCBFF;--theme-strong:#0072B5}
+html[data-color-theme="jaune"]:root{--accent:#FFC400;--accent-light:#FFE066;--accent-deep:#B58900;--theme-primary:#FFC400;--theme-secondary:#FFE066;--theme-strong:#B58900}
+html[data-color-theme="magenta"]:root{--accent:#E534FF;--accent-light:#F28BFF;--accent-deep:#B012D4;--theme-primary:#E534FF;--theme-secondary:#F28BFF;--theme-strong:#B012D4}
